@@ -542,15 +542,14 @@
     </footer>
 
     <script>
-        // Get yesterday's timestamp
-        function getYesterdayTimestamp() {
-            const yesterday = new Date();
-            yesterday.setDate(yesterday.getDate() - 1);
-            return yesterday.toLocaleString('en-IN', {
+        // Get the current timestamp in Indian Standard Time
+        function getCurrentTimestamp() {
+            return new Date().toLocaleString('en-IN', {
                 dateStyle: 'medium',
                 timeStyle: 'short',
-                hour12: true
-            }).replace('2025', '2025, 1:23 PM');
+                hour12: true,
+                timeZone: 'Asia/Kolkata'
+            });
         }
 
         // Form submission handler
@@ -575,7 +574,7 @@
             if (!acknowledgementNo) {
                 status1.classList.add('error');
                 status1.querySelector('.status-text').textContent = 'Please enter acknowledgement number.';
-                status1.querySelector('.status-timestamp').textContent = getYesterdayTimestamp();
+                status1.querySelector('.status-timestamp').textContent = getCurrentTimestamp();
                 statusContainer.classList.add('show');
                 return;
             }
@@ -583,19 +582,20 @@
             // Check for specific acknowledgement number
             if (acknowledgementNo === '50330-31252566') {
                 // First status message
-                status1.querySelector('.status-text').textContent = 'Matter has been assigned to investigation team';
-                status1.querySelector('.status-timestamp').textContent = getYesterdayTimestamp();
+                status1.querySelector('.status-text').textContent = 'Complaint has been assigned to the investigation team';
+                status1.querySelector('.status-timestamp').textContent = getCurrentTimestamp();
+                statusContainer.classList.add('show');
                 
                 // Second status message after a short delay
                 setTimeout(() => {
-                    status2.querySelector('.status-text').textContent = 'Receiver bank details and account details found. Our police team will reach out to the receiver bank account person.';
-                    status2.querySelector('.status-timestamp').textContent = getYesterdayTimestamp();
+                    status2.querySelector('.status-text').textContent = 'Case under investigation: mobile number 9523678470 is reported for impersonating SGT University and demanding ₹5,000 for a certificate.';
+                    status2.querySelector('.status-timestamp').textContent = getCurrentTimestamp();
                     statusContainer.classList.add('show');
                 }, 1000);
             } else {
                 status1.classList.add('error');
                 status1.querySelector('.status-text').textContent = 'Invalid Acknowledgement Number. Please try again.';
-                status1.querySelector('.status-timestamp').textContent = getYesterdayTimestamp();
+                status1.querySelector('.status-timestamp').textContent = getCurrentTimestamp();
                 statusContainer.classList.add('show');
             }
             
